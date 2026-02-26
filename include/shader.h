@@ -42,6 +42,8 @@ public:
         }
         const char* vShaderCode = vertexCode.c_str();
         const char * fShaderCode = fragmentCode.c_str();
+				std::cout << vShaderCode << std::endl;
+				std::cout << fShaderCode << std::endl;
         // 2. compile shaders
         unsigned int vertex, fragment;
         // vertex shader
@@ -68,6 +70,8 @@ public:
     // ------------------------------------------------------------------------
     void use() {
         glUseProgram(ID); 
+				// int err = glGetError();
+				// std::cout << "GL ERROR: " << err << std::endl;
     }
     // utility uniform functions
     // ------------------------------------------------------------------------
@@ -86,8 +90,8 @@ public:
 		void set3f(const std::string &name, float x, float y, float z) const {
 				glUniform3f(glGetUniformLocation(ID, name.c_str()), x, y, z);
 				
-				int err = glGetError();
-				std::cout << "GL ERROR: " << err << std::endl;
+				// int err = glGetError();
+				// std::cout << "GL ERROR: " << err << std::endl;
 		}
 
 private:

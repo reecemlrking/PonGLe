@@ -2,17 +2,13 @@
 #define INCLUDE_BALL_H
 #include "pong.h"
 #include "shader.h"
+#include "common.h"
 #include <glm/ext/vector_float3.hpp>
 #include <glm/vec3.hpp>
 #include <cmath>
 
 const int NUMBER_OF_VERTICIES = 40;
 
-typedef struct vec3f {
-	float x;
-	float y;
-	float z;
-} vec3;
 
 class Ball {
 	public:
@@ -33,9 +29,9 @@ class Ball {
 			vel.y = velocity.y;
 			vel.z = velocity.z;
 
-			printf("Radius: %f\n", radius);
+			// printf("Radius: %f\n", radius);
 			makeCircle();
-			printf("Radius: %f\n", radius);
+			// printf("Radius: %f\n", radius);
 
 			glGenBuffers(1, &VBO);
 			glGenBuffers(1, &EBO);
@@ -50,6 +46,10 @@ class Ball {
 
 			glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void *) 0);
 			glEnableVertexAttribArray(0);
+
+			glBindBuffer(GL_ARRAY_BUFFER, 0);
+			glBindVertexArray(0);
+			glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
 					
 		}
 
@@ -67,7 +67,7 @@ class Ball {
 		}
 
 		void move() {
-			std::cout << "Moving" << std::endl;
+			// std::cout << "Moving" << std::endl;
 			pos.x += vel.x;
 			if (pos.x + radius > 1.0f) {
 				pos.x = 1.0f - radius;
@@ -96,14 +96,12 @@ class Ball {
 
 			glBindBuffer(GL_ARRAY_BUFFER, VBO);
 			glBufferData(GL_ARRAY_BUFFER, sizeof(verticies), verticies, GL_DYNAMIC_DRAW);
-
-
 		}
 
 	private: 
 		void makeCircle() {
 			double theta = acos(-1.0f) / NUMBER_OF_VERTICIES;
-			std::cout << "Vertecies: " << pos.x << std::endl;
+			// std::cout << "Vertecies: " << pos.x << std::endl;
 			for (int i = 0; i < (NUMBER_OF_VERTICIES)*3; i+=3) {
 				double angle = theta * i;
 				float x = pos.x + radius * cos(angle);
@@ -113,7 +111,7 @@ class Ball {
 				verticies[i] = x;
 				verticies[i+1] = y;
 				verticies[i+2] = z;
-				printf("\t%f, %f, %f\n", x,y,z);
+				// printf("\t%f, %f, %f\n", x,y,z);
 
 			}
 			

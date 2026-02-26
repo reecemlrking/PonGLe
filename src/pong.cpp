@@ -1,5 +1,6 @@
 #include "../include/pong.h"
 #include "../include/ball.h"
+#include "../include/paddle.h"
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <iostream>
@@ -34,8 +35,12 @@ int main(int argc, char** argv) {
 
 	vec3f p = {0.0f, 0.0f, 0.0f};
 	vec3f v = {0.01f, 0.01f, 0.0f};
+	vec3f p2 = {-0.8f, 0.8f, 0.0f};
+	vec3f p3 = {0.7f, -0.4f, 0.0f};
 	
-	Ball ball(p, 0.1f, v, "src/shaders/ball_shader.vert", "src/shaders/ball_shader.frag");
+	Ball ball(p, 0.01f, v, "src/shaders/ball_shader.vert", "src/shaders/ball_shader.frag");
+	Paddle lPaddle(p2, 0.4f, 0.1f, 0.1f, "src/shaders/paddle_shader.vert", "src/shaders/paddle_shader.frag");
+	Paddle rPaddle(p3, 0.4f, 0.1f, 0.1f, "src/shaders/paddle_shader.vert", "src/shaders/paddle_shader.frag");
 
 	while (!glfwWindowShouldClose(window)) {
 		processInput(window);
@@ -44,8 +49,10 @@ int main(int argc, char** argv) {
 		glClear(GL_COLOR_BUFFER_BIT);
 
 		ball.draw();
+		lPaddle.draw();
+		rPaddle.draw();
 
-		ball.move();
+		// ball.move();
 
 		glfwSwapBuffers(window);
 		glfwPollEvents();
