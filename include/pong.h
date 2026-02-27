@@ -5,8 +5,7 @@
 #include "paddle.h"
 #include "ball.h"
 
-void processInput(GLFWwindow* window);
+void processInput(GLFWwindow* window, Paddle* pl, Paddle* pr);
 void frameBufferSizeCallback(GLFWwindow* window, int width, int height);
-void handleCollisions(Ball b, Paddle pl, Paddle pr);
 
 #endif

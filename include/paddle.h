@@ -64,6 +64,17 @@ class Paddle {
 
 		}
 
+		void move(int direction) {
+			top_left.y += speed*direction;
+			if (top_left.y > 1.0f) {
+				top_left.y = 1.0f;
+			} 
+			if (top_left.y - height < -1.0f) {
+				top_left.y = -1.0f + height;
+			}
+			makeRect();
+		}
+
 
 	private:
 		void makeRect() {
@@ -83,6 +94,9 @@ class Paddle {
 			verticies[9] = top_left.x + width;
 			verticies[10] = top_left.y;
 			verticies[11] = top_left.z;
+			
+			glBindBuffer(GL_ARRAY_BUFFER, VBO);
+			glBufferData(GL_ARRAY_BUFFER, sizeof(verticies), verticies, GL_DYNAMIC_DRAW);
 		}
 };
 
