@@ -34,7 +34,7 @@ int main(int argc, char** argv) {
 	}
 
 	vec3f p = {0.0f, 0.0f, 0.0f};
-	vec3f v = {0.01f, 0.01f, 0.0f};
+	vec3f v = {0.01f, 0.005f, 0.0f};
 	vec3f p2 = {-0.8f, 0.8f, 0.0f};
 	vec3f p3 = {0.7f, -0.4f, 0.0f};
 	
@@ -52,7 +52,10 @@ int main(int argc, char** argv) {
 		lPaddle.draw();
 		rPaddle.draw();
 
-		// ball.move();
+		ball.move();
+		ball.checkPaddleCollision(lPaddle);
+		ball.checkPaddleCollision(rPaddle);
+		// handleCollisions(ball, lPaddle, rPaddle);
 
 		glfwSwapBuffers(window);
 		glfwPollEvents();
@@ -61,9 +64,19 @@ int main(int argc, char** argv) {
 }
 
 void processInput(GLFWwindow *window) {
+	if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
+		glfwSetWindowShouldClose(window, true);
+	}
 
 }
 
 void frameBufferSizeCallback(GLFWwindow * window, int width, int height) {
 	glViewport(0, 0, width, height);
+}
+
+void handleCollisions(Ball b, Paddle pl, Paddle pr) {
+	if (b.checkPaddleCollision(pl) || b.checkPaddleCollision(pr)) {
+		printf("Bro Collided\n");
+		// b.bounce('x');
+	}
 }

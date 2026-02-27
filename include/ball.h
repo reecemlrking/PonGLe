@@ -1,8 +1,8 @@
 #ifndef INCLUDE_BALL_H
 #define INCLUDE_BALL_H
-#include "pong.h"
 #include "shader.h"
 #include "common.h"
+#include "paddle.h"
 #include <glm/ext/vector_float3.hpp>
 #include <glm/vec3.hpp>
 #include <cmath>
@@ -93,10 +93,60 @@ class Ball {
 				vel.z = -vel.z;
 			}
 			makeCircle();
-
-			glBindBuffer(GL_ARRAY_BUFFER, VBO);
-			glBufferData(GL_ARRAY_BUFFER, sizeof(verticies), verticies, GL_DYNAMIC_DRAW);
 		}
+
+
+	// checks if ball overlaps with paddle.
+	//	returns:
+	//		1 if valid collision, 
+	//		0 if no collision
+	int checkPaddleCollision(Paddle paddle) {
+		// TODO:  Check corner collisions
+		vec3f p_tl = paddle.top_left;
+		float width = paddle.width;
+		float height = paddle.height;
+
+
+		// collision on right side of paddle
+		if (pos.x - radius < p_tl.x + width && pos.x > p_tl.x + width && pos.y < p_tl.y && pos.y > p_tl.y - height) {
+			pos.x = p_tl.x + width + radius;
+			vel.x = -vel.x;
+			makeCircle();
+			return 1;
+		}
+		//collision on left side of paddle	
+		if (pos.x + radius > p_tl.x && pos.x < p_tl.x && pos.y < p_tl.y && pos.y > p_tl.y - height) {
+			pos.x = p_tl.x - radius;
+			vel.x = -vel.x;
+			return 1;
+		}
+		//collision on top side of paddle
+		if (pos.y - radius < p_tl.y && pos.y > p_tl.y && pos.x > p_tl.x && pos.x < p_tl.x + width) {
+			pos.y = p_tl.y + radius;
+			vel.y = -vel.y;
+			return 1;
+		}
+		if (pos.y + radius > p_tl.y - height && pos.y < p_tl.y - height && pos.x > p_tl.x && pos.x < p_tl.x + width) {
+			pos.y = p_tl.y - radius - height;
+			vel.y = -vel.y;
+			return 1;
+		}
+
+
+		return 0;
+	}
+
+	void bounce(char dim) {
+		printf("Bouncing on dim %c\n", dim);
+		if (dim == 'x') {
+			printf("\tbouncded\n");
+			vel.x = -vel.x;
+		} else if (dim == 'y') {
+			vel.y = -vel.y;
+		} else if (dim == 'z') {
+			vel.z = -vel.z;
+		}
+	}
 
 	private: 
 		void makeCircle() {
@@ -123,6 +173,8 @@ class Ball {
 				// printf("\tj=%d: %d, %d, %d\n",j, indicies[i], indicies[i+1], indicies[i+2]);
 				j++;
 			}
+			glBindBuffer(GL_ARRAY_BUFFER, VBO);
+			glBufferData(GL_ARRAY_BUFFER, sizeof(verticies), verticies, GL_DYNAMIC_DRAW);
 		}
 };
 
