@@ -8,4 +8,5 @@
 void processInput(GLFWwindow* window, Paddle* pl, Paddle* pr);
 void frameBufferSizeCallback(GLFWwindow* window, int width, int height);
 
+
 #endif
